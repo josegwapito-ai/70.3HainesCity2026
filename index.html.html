@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 Race Season Training Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--black:#0a0a0a;--dark:#111318;--card:#16191f;--border:#232730;--muted:#3a3f4a;--text-dim:#6b7280;--text:#c8cdd6;--white:#f0f2f5;--swim:#2dd4bf;--bike:#f59e0b;--run:#f87171;--str:#a78bfa;--brick:#34d399;--rest:#4b5563;--race:#fb923c;--hyrox:#e879f9;--p1:#2dd4bf;--p2:#60a5fa;--p3:#f59e0b;--p4:#f87171;--p5:#34d399;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--black);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden;}
+/* HEADER */
+.hdr{background:var(--dark);border-bottom:1px solid var(--border);padding:1.25rem 1.5rem 0.9rem;position:sticky;top:0;z-index:100;}
+.hdr-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+.hdr h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.6rem,4.5vw,2.8rem);letter-spacing:.05em;color:var(--white);line-height:1;}
+.hdr h1 span{color:var(--swim);}
+.hdr-sub{font-size:.68rem;color:var(--text-dim);margin-top:.2rem;font-family:'DM Mono',monospace;}
+.goal-badge{background:linear-gradient(135deg,#1a2535,#1e2d20);border:1px solid var(--swim);border-radius:8px;padding:.5rem .9rem;font-family:'DM Mono',monospace;font-size:.7rem;color:var(--swim);white-space:nowrap;}
+.goal-badge strong{display:block;font-size:.9rem;color:var(--white);}
+.milestones{display:flex;gap:.4rem;margin-top:.65rem;overflow-x:auto;padding-bottom:.2rem;}
+.ms{flex-shrink:0;background:var(--card);border:1px solid var(--border);border-radius:5px;padding:.3rem .6rem;font-size:.67rem;display:flex;align-items:center;gap:.35rem;}
+.ms .dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.ms .dt{color:var(--text-dim);font-family:'DM Mono',monospace;}
+.ms .nm{color:var(--white);font-weight:500;}
+/* LEGEND */
+.legend{display:flex;gap:.55rem;flex-wrap:wrap;padding:.55rem 1.5rem;background:var(--black);border-bottom:1px solid var(--border);}
+.li{display:flex;align-items:center;gap:.28rem;font-size:.65rem;color:var(--text-dim);font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.04em;}
+.ld{width:8px;height:8px;border-radius:2px;flex-shrink:0;}
+/* TABS */
+.tabs{display:flex;overflow-x:auto;background:var(--dark);border-bottom:1px solid var(--border);padding:0 1.5rem;}
+.tab{flex-shrink:0;padding:.6rem 1rem;font-size:.7rem;font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.07em;cursor:pointer;border-bottom:2px solid transparent;color:var(--text-dim);transition:all .2s;background:none;border-top:none;border-left:none;border-right:none;white-space:nowrap;}
+.tab:hover{color:var(--text);}
+.tab.active{color:var(--white);border-bottom-color:currentColor;}
+/* MAIN */
+.main{padding:1.1rem 1.25rem;max-width:1400px;margin:0 auto;}
+.pc{display:none;}.pc.active{display:block;}
+/* PHASE HEADER */
+.ph{display:flex;align-items:center;gap:1rem;margin-bottom:1rem;padding:.85rem 1rem;background:var(--card);border-radius:10px;border-left:3px solid var(--pc,var(--swim));flex-wrap:wrap;}
+.pt{font-family:'Bebas Neue',sans-serif;font-size:1.35rem;letter-spacing:.05em;color:var(--white);}
+.ps{font-size:.72rem;color:var(--text-dim);margin-top:.1rem;}
+.pwb{margin-left:auto;font-family:'DM Mono',monospace;font-size:.65rem;padding:.25rem .55rem;border-radius:4px;background:var(--muted);color:var(--text);white-space:nowrap;}
+/* GRID */
+.wg{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:.9rem;}
+/* WEEK CARD */
+.wc{background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+.wc.rw{border-color:var(--race);box-shadow:0 0 14px rgba(251,146,60,.1);}
+.wh{padding:.6rem .85rem;display:flex;align-items:center;justify-content:space-between;gap:.4rem;border-bottom:1px solid var(--border);background:rgba(255,255,255,.02);flex-wrap:wrap;}
+.wn{font-family:'Bebas Neue',sans-serif;font-size:.95rem;letter-spacing:.05em;color:var(--white);}
+.wd{font-family:'DM Mono',monospace;font-size:.6rem;color:var(--text-dim);}
+.wft{font-size:.6rem;padding:.15rem .4rem;border-radius:3px;font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.05em;font-weight:500;}
+/* TOTALS */
+.wt{display:flex;gap:.35rem;padding:.4rem .85rem;border-bottom:1px solid var(--border);flex-wrap:wrap;}
+.tc{font-family:'DM Mono',monospace;font-size:.6rem;padding:.12rem .38rem;border-radius:3px;display:flex;align-items:center;gap:.22rem;}
+.tc span{font-weight:700;}
+/* DAYS */
+.days{padding:.35rem .45rem;}
+.dr{display:flex;align-items:flex-start;gap:.38rem;padding:.25rem .38rem;border-radius:4px;}
+.dr:hover{background:rgba(255,255,255,.03);}
+.dl{font-family:'DM Mono',monospace;font-size:.6rem;color:var(--text-dim);width:24px;flex-shrink:0;padding-top:.14rem;text-transform:uppercase;}
+.sb{flex:1;}
+.sm{display:flex;align-items:center;gap:.28rem;padding:.16rem .42rem;border-radius:3px;font-size:.66rem;font-weight:500;}
+.si{font-size:.7rem;flex-shrink:0;}
+.sl{flex:1;}
+.sv{font-family:'DM Mono',monospace;font-size:.64rem;font-weight:700;margin-left:auto;white-space:nowrap;}
+.sd{font-size:.61rem;color:var(--text-dim);padding:.08rem .42rem .08rem 1.35rem;line-height:1.42;font-style:italic;}
+/* NOTE */
+.wnote{padding:.42rem .85rem .6rem;font-size:.66rem;color:var(--text-dim);border-top:1px solid var(--border);line-height:1.5;}
+.wnote strong{color:var(--text);font-style:normal;}
+/* COLORS */
+.c-sw{background:rgba(45,212,191,.12);color:var(--swim);}
+.c-bk{background:rgba(245,158,11,.12);color:var(--bike);}
+.c-rn{background:rgba(248,113,113,.12);color:var(--run);}
+.c-st{background:rgba(167,139,250,.12);color:var(--str);}
+.c-br{background:rgba(52,211,153,.12);color:var(--brick);}
+.c-rs{background:rgba(75,85,99,.15);color:var(--text-dim);}
+.c-rc{background:rgba(251,146,60,.2);color:var(--race);}
+.c-hx{background:rgba(232,121,249,.12);color:var(--hyrox);}
+.t-sw{background:rgba(45,212,191,.12);color:var(--swim);}
+.t-bk{background:rgba(245,158,11,.12);color:var(--bike);}
+.t-rn{background:rgba(248,113,113,.12);color:var(--run);}
+/* OVERVIEW */
+.srow{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:.6rem;margin-bottom:1rem;}
+.sc{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:.75rem .9rem;}
+.sv2{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--white);line-height:1;}
+.sl2{font-size:.62rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.07em;font-family:'DM Mono',monospace;margin-top:.18rem;}
+.tbox{background:linear-gradient(135deg,rgba(45,212,191,.06),transparent);border:1px solid rgba(45,212,191,.25);border-radius:8px;padding:.8rem 1rem;margin-bottom:1rem;}
+.tbt{font-family:'Bebas Neue',sans-serif;font-size:.9rem;letter-spacing:.07em;color:var(--swim);margin-bottom:.45rem;}
+.spr{display:flex;gap:.55rem;flex-wrap:wrap;align-items:center;}
+.sp{background:rgba(0,0,0,.3);border-radius:5px;padding:.32rem .55rem;text-align:center;}
+.spt{font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--white);line-height:1;}
+.spl{font-size:.58rem;color:var(--text-dim);font-family:'DM Mono',monospace;text-transform:uppercase;}
+.spn{font-size:.65rem;color:var(--text-dim);margin-top:.45rem;line-height:1.5;}
+.dbox{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--swim);border-radius:8px;padding:.85rem 1rem;margin-bottom:1rem;}
+.dbt{font-family:'Bebas Neue',sans-serif;font-size:.9rem;letter-spacing:.07em;color:var(--swim);margin-bottom:.45rem;}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:.32rem;}
+.di{font-size:.68rem;color:var(--text-dim);display:flex;gap:.38rem;line-height:1.4;}
+.dc{color:var(--swim);font-family:'DM Mono',monospace;font-size:.65rem;flex-shrink:0;font-weight:700;}
+.shbox{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--str);border-radius:8px;padding:.85rem 1rem;margin-bottom:1rem;}
+.shbt{font-family:'Bebas Neue',sans-serif;font-size:.9rem;letter-spacing:.07em;color:var(--str);margin-bottom:.45rem;}
+.shg{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.3rem;}
+.shi{font-size:.68rem;color:var(--text-dim);display:flex;align-items:flex-start;gap:.32rem;line-height:1.4;}
+.shi::before{content:'→';color:var(--str);flex-shrink:0;}
+/* PROG TABLE */
+.ptw{background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:1rem;}
+.ptt{padding:.6rem .9rem;border-bottom:1px solid var(--border);font-family:'Bebas Neue',sans-serif;font-size:.9rem;letter-spacing:.07em;color:var(--white);}
+.ptbl{width:100%;border-collapse:collapse;font-size:.68rem;}
+.ptbl th{padding:.45rem .7rem;text-align:left;color:var(--text-dim);font-family:'DM Mono',monospace;font-weight:400;background:rgba(255,255,255,.02);white-space:nowrap;}
+.ptbl td{padding:.45rem .7rem;border-top:1px solid var(--border);}
+.ptbl tr:hover td{background:rgba(255,255,255,.02);}
+.ptbl .pr td{background:rgba(255,255,255,.04);font-weight:600;font-family:'DM Mono',monospace;font-size:.62rem;text-transform:uppercase;letter-spacing:.05em;}
+/* RACE BANNER */
+.rb{border-radius:10px;padding:.85rem 1rem;margin:.65rem 0;display:flex;align-items:center;gap:.9rem;flex-wrap:wrap;}
+.rbi{font-size:1.6rem;}
+.rbt{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.05em;}
+.rbm{font-size:.68rem;color:var(--text-dim);margin-top:.12rem;}
+::-webkit-scrollbar{width:4px;height:4px;}
+::-webkit-scrollbar-track{background:var(--black);}
+::-webkit-scrollbar-thumb{background:var(--muted);border-radius:2px;}
+@media(max-width:600px){.hdr,.main{padding:.9rem;}.legend,.tabs{padding-left:.9rem;padding-right:.9rem;}}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="hdr-top">
+    <div>
+      <h1>2026 RACE <span>SEASON PLAN</span></h1>
+      <div class="hdr-sub">30 WEEKS · MAY 11 → DEC 13 · EXACT MILES · SWIM DRILLS · BIKE PROGRESSION</div>
+    </div>
+    <div class="goal-badge"><strong>SUB 7:00</strong>70.3 FLORIDA · DEC 13</div>
+  </div>
+  <div class="milestones">
+    <div class="ms"><div class="dot" style="background:var(--swim)"></div><span class="dt">APR 26</span><span class="nm">✅ 70.3 Peru</span></div>
+    <div class="ms"><div class="dot" style="background:var(--hyrox)"></div><span class="dt">OCT 8–11</span><span class="nm">HYROX Boston</span></div>
+    <div class="ms"><div class="dot" style="background:var(--run)"></div><span class="dt">OCT 25</span><span class="nm">Marine Corps Marathon</span></div>
+    <div class="ms"><div class="dot" style="background:var(--swim)"></div><span class="dt">DEC 13</span><span class="nm">🎯 70.3 Florida</span></div>
+  </div>
+</div>
+<div class="legend">
+  <div class="li"><div class="ld" style="background:var(--swim)"></div>Swim</div>
+  <div class="li"><div class="ld" style="background:var(--bike)"></div>Bike</div>
+  <div class="li"><div class="ld" style="background:var(--run)"></div>Run</div>
+  <div class="li"><div class="ld" style="background:var(--str)"></div>Strength/HYROX</div>
+  <div class="li"><div class="ld" style="background:var(--brick)"></div>Brick</div>
+  <div class="li"><div class="ld" style="background:var(--rest)"></div>Rest</div>
+  <div class="li"><div class="ld" style="background:var(--race)"></div>Race</div>
+</div>
+<div class="tabs">
+  <button class="tab active" onclick="show('ov',this)">Overview</button>
+  <button class="tab" onclick="show('p1',this)">P1: Recovery</button>
+  <button class="tab" onclick="show('p2',this)">P2: Base</button>
+  <button class="tab" onclick="show('p3',this)">P3: Build</button>
+  <button class="tab" onclick="show('p4',this)">P4: Race Block</button>
+  <button class="tab" onclick="show('p5',this)">P5: 70.3 Prep</button>
+</div>
+<div class="main">
+
+<!-- ══════════════ OVERVIEW ══════════════ -->
+<div class="pc active" id="ov">
+  <div class="srow">
+    <div class="sc"><div class="sv2" style="color:var(--swim)">30</div><div class="sl2">Total Weeks</div></div>
+    <div class="sc"><div class="sv2" style="color:var(--run)">~385</div><div class="sl2">Run Miles</div></div>
+    <div class="sc"><div class="sv2" style="color:var(--bike)">~1,870</div><div class="sl2">Bike Miles</div></div>
+    <div class="sc"><div class="sv2" style="color:var(--swim)">~97k</div><div class="sl2">Swim Yards</div></div>
+    <div class="sc"><div class="sv2" style="color:var(--hyrox)">3</div><div class="sl2">Race Events</div></div>
+    <div class="sc"><div class="sv2" style="color:var(--brick)">Sub 7</div><div class="sl2">Florida Goal</div></div>
+  </div>
+
+  <div class="tbox">
+    <div class="tbt">🎯 Sub-7:00 Florida 70.3 — Target Splits</div>
+    <div class="spr">
+      <div class="sp"><div class="spt" style="color:var(--swim)">46 min</div><div class="spl">Swim 1.2mi</div></div>
+      <div class="sp"><div class="spt" style="color:var(--text-dim)">+</div><div class="spl">&nbsp;</div></div>
+      <div class="sp"><div class="spt" style="color:var(--bike)">2:55</div><div class="spl">Bike 56mi</div></div>
+      <div class="sp"><div class="spt" style="color:var(--text-dim)">+</div><div class="spl">&nbsp;</div></div>
+      <div class="sp"><div class="spt" style="color:var(--run)">2:20</div><div class="spl">Run 13.1mi</div></div>
+      <div class="sp"><div class="spt" style="color:var(--text-dim)">+</div><div class="spl">&nbsp;</div></div>
+      <div class="sp"><div class="spt" style="color:var(--text-dim)">9 min</div><div class="spl">T1+T2</div></div>
+      <div class="sp"><div class="spt" style="color:var(--brick)">≤7:00</div><div class="spl">Total</div></div>
+    </div>
+    <div class="spn">Pace targets: Swim ~2:25/100yd · Bike ~19.2 mph avg · Run 10:42/mile off the bike. Florida's flat course makes all three very achievable.</div>
+  </div>
+
+  <div class="dbox">
+    <div class="dbt">🏊 Swim Drill Key — Referenced Throughout the Plan</div>
+    <div class="dgrid">
+      <div class="di"><span class="dc">CATCH-UP</span>One arm fully extends before the other pulls. Builds stroke length & timing.</div>
+      <div class="di"><span class="dc">FINGERTIP DRAG</span>Drag fingertips along surface during recovery. Fixes high elbow position.</div>
+      <div class="di"><span class="dc">FIST</span>Swim with closed fists. Forces forearm pull. Builds feel for the water.</div>
+      <div class="di"><span class="dc">KICK (board)</span>Flutter kick with kickboard. Builds ankle flexibility & leg propulsion.</div>
+      <div class="di"><span class="dc">PULL BUOY</span>Float between legs, arms only. Builds upper body endurance & high hip position.</div>
+      <div class="di"><span class="dc">SIGHTING</span>Lift eyes every 6–8 strokes. Critical for open water racing navigation.</div>
+      <div class="di"><span class="dc">BILATERAL</span>Breathe every 3 strokes alternating sides. Builds balance & symmetry.</div>
+      <div class="di"><span class="dc">DESCEND</span>Each repeat gets progressively faster. Teaches pacing control.</div>
+      <div class="di"><span class="dc">NEG SPLIT</span>Second half faster than first. Builds race-pacing discipline.</div>
+      <div class="di"><span class="dc">TEMPO</span>Sustained race-pace effort, Z3–4. Builds speed endurance for the 1.2mi race swim.</div>
+    </div>
+  </div>
+
+  <div class="shbox">
+    <div class="shbt">🛡️ Injury Protection Rules — Non-Negotiable</div>
+    <div class="shg">
+      <div class="shi">Run mileage never increases more than 10% per week</div>
+      <div class="shi">Easy days must be truly easy — conversational pace only</div>
+      <div class="shi">One full rest day every week without exception</div>
+      <div class="shi">Strength: stop 2 reps before failure — durability not size</div>
+      <div class="shi">Sleep 7–9 hrs minimum — adaptation happens here</div>
+      <div class="shi">Foam roll 10 min after every run session</div>
+      <div class="shi">Brick run: always easy for first 10 min off the bike</div>
+      <div class="shi">If something feels "off," take the extra rest day</div>
+      <div class="shi">Protein 1.6–2g/kg bodyweight daily for muscle repair</div>
+      <div class="shi">Hard/easy alternation always — never back-to-back hard days</div>
+    </div>
+  </div>
+
+  <div class="ptw">
+    <div class="ptt">30-WEEK DISTANCE PROGRESSION AT A GLANCE</div>
+    <div style="overflow-x:auto;">
+    <table class="ptbl">
+      <thead><tr><th>WK</th><th>DATES</th><th style="color:var(--run)">RUN (mi)</th><th style="color:var(--bike)">BIKE (mi)</th><th style="color:var(--swim)">SWIM (yd)</th><th>FOCUS</th></tr></thead>
+      <tbody>
+        <tr class="pr"><td colspan="6" style="color:var(--p1)">— PHASE 1: RECOVERY (Wks 1–3) —</td></tr>
+        <tr><td>1</td><td>May 11</td><td style="color:var(--run)">0</td><td style="color:var(--bike)">8</td><td style="color:var(--swim)">600</td><td>Full Recovery</td></tr>
+        <tr><td>2</td><td>May 18</td><td style="color:var(--run)">2</td><td style="color:var(--bike)">10</td><td style="color:var(--swim)">800</td><td>Active Recovery</td></tr>
+        <tr><td>3</td><td>May 25</td><td style="color:var(--run)">3</td><td style="color:var(--bike)">14</td><td style="color:var(--swim)">1,200</td><td>Recovery+</td></tr>
+        <tr class="pr"><td colspan="6" style="color:var(--p2)">— PHASE 2: BASE (Wks 4–10) —</td></tr>
+        <tr><td>4</td><td>Jun 1</td><td style="color:var(--run)">9</td><td style="color:var(--bike)">22</td><td style="color:var(--swim)">1,800</td><td>Base Start</td></tr>
+        <tr><td>5</td><td>Jun 8</td><td style="color:var(--run)">11</td><td style="color:var(--bike)">26</td><td style="color:var(--swim)">2,200</td><td>Base Build</td></tr>
+        <tr><td>6</td><td>Jun 15</td><td style="color:var(--run)">7</td><td style="color:var(--bike)">17</td><td style="color:var(--swim)">1,400</td><td>↓ Recovery Week</td></tr>
+        <tr><td>7</td><td>Jun 22</td><td style="color:var(--run)">13</td><td style="color:var(--bike)">32</td><td style="color:var(--swim)">2,600</td><td>Base Build</td></tr>
+        <tr><td>8</td><td>Jun 29</td><td style="color:var(--run)">15</td><td style="color:var(--bike)">38</td><td style="color:var(--swim)">3,000</td><td>Marathon Base</td></tr>
+        <tr><td>9</td><td>Jul 6</td><td style="color:var(--run)">10</td><td style="color:var(--bike)">24</td><td style="color:var(--swim)">2,000</td><td>↓ Recovery Week</td></tr>
+        <tr><td>10</td><td>Jul 13</td><td style="color:var(--run)">17</td><td style="color:var(--bike)">45</td><td style="color:var(--swim)">3,400</td><td>Brick Intro</td></tr>
+        <tr class="pr"><td colspan="6" style="color:var(--p3)">— PHASE 3: BUILD (Wks 11–18) —</td></tr>
+        <tr><td>11</td><td>Jul 20</td><td style="color:var(--run)">24</td><td style="color:var(--bike)">58</td><td style="color:var(--swim)">4,000</td><td>Build</td></tr>
+        <tr><td>12</td><td>Jul 27</td><td style="color:var(--run)">27</td><td style="color:var(--bike)">66</td><td style="color:var(--swim)">4,400</td><td>Build</td></tr>
+        <tr><td>13</td><td>Aug 3</td><td style="color:var(--run)">17</td><td style="color:var(--bike)">38</td><td style="color:var(--swim)">2,800</td><td>↓ Recovery Week</td></tr>
+        <tr><td>14</td><td>Aug 10</td><td style="color:var(--run)">30</td><td style="color:var(--bike)">78</td><td style="color:var(--swim)">5,000</td><td>Peak Bike</td></tr>
+        <tr><td>15</td><td>Aug 17</td><td style="color:var(--run)">33</td><td style="color:var(--bike)">84</td><td style="color:var(--swim)">5,200</td><td>Peak Run — Hardest Week</td></tr>
+        <tr><td>16</td><td>Aug 24</td><td style="color:var(--run)">20</td><td style="color:var(--bike)">46</td><td style="color:var(--swim)">3,000</td><td>↓ Recovery Week</td></tr>
+        <tr><td>17</td><td>Aug 31</td><td style="color:var(--run)">22</td><td style="color:var(--bike)">52</td><td style="color:var(--swim)">3,600</td><td>HYROX Sharpening</td></tr>
+        <tr><td>18</td><td>Sep 7</td><td style="color:var(--run)">10</td><td style="color:var(--bike)">22</td><td style="color:var(--swim)">2,000</td><td>HYROX Taper Begins</td></tr>
+        <tr class="pr"><td colspan="6" style="color:var(--p4)">— PHASE 4: RACE BLOCK (Wks 19–24) —</td></tr>
+        <tr><td>19</td><td>Sep 14</td><td style="color:var(--run)">8</td><td style="color:var(--bike)">14</td><td style="color:var(--swim)">1,600</td><td>HYROX Taper</td></tr>
+        <tr><td>20</td><td>Sep 21</td><td style="color:var(--run)">5</td><td style="color:var(--bike)">0</td><td style="color:var(--swim)">1,200</td><td>HYROX Taper</td></tr>
+        <tr><td>21</td><td>Sep 28</td><td style="color:var(--run)">3</td><td style="color:var(--bike)">0</td><td style="color:var(--swim)">800</td><td>HYROX Race Week</td></tr>
+        <tr><td>22</td><td>Oct 5</td><td style="color:var(--run)">~5 + RACE</td><td style="color:var(--bike)">0</td><td style="color:var(--swim)">0</td><td>🏋️ HYROX Boston</td></tr>
+        <tr><td>23</td><td>Oct 12</td><td style="color:var(--run)">6</td><td style="color:var(--bike)">0</td><td style="color:var(--swim)">1,200</td><td>MCM Bridge (17 days)</td></tr>
+        <tr><td>24</td><td>Oct 19</td><td style="color:var(--run)">3 + 26.2 RACE</td><td style="color:var(--bike)">0</td><td style="color:var(--swim)">0</td><td>🏃 Marine Corps Marathon</td></tr>
+        <tr class="pr"><td colspan="6" style="color:var(--p5)">— PHASE 5: 70.3 PREP (Wks 25–30) —</td></tr>
+        <tr><td>25–26</td><td>Oct 26</td><td style="color:var(--run)">0</td><td style="color:var(--bike)">10</td><td style="color:var(--swim)">1,400</td><td>MCM Recovery — No Running</td></tr>
+        <tr><td>27</td><td>Nov 2</td><td style="color:var(--run)">8</td><td style="color:var(--bike)">34</td><td style="color:var(--swim)">3,400</td><td>70.3 Rebuild</td></tr>
+        <tr><td>28</td><td>Nov 9</td><td style="color:var(--run)">14</td><td style="color:var(--bike)">56</td><td style="color:var(--swim)">4,400</td><td>⭐ Race Sharpening</td></tr>
+        <tr><td>29</td><td>Nov 16</td><td style="color:var(--run)">8</td><td style="color:var(--bike)">32</td><td style="color:var(--swim)">3,000</td><td>70.3 Taper</td></tr>
+        <tr><td>30</td><td>Nov 23+</td><td style="color:var(--run)">2 + 13.1 RACE</td><td style="color:var(--bike)">8 + 56 RACE</td><td style="color:var(--swim)">800 + RACE</td><td>🎯 Florida Race Week</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ PHASE 1 ══════════════ -->
+<div class="pc" id="p1">
+  <div class="ph" style="--pc:var(--p1)"><div><div class="pt">PHASE 1 — RECOVERY</div><div class="ps">Peru was 11 days ago. Let your body fully heal. No ego, no pressure.</div></div><div class="pwb">WKS 1–3 · MAY 11–31</div></div>
+  <div class="wg">
+
+    <!-- W1 -->
+    <div class="wc">
+      <div class="wh"><span class="wn">WEEK 1</span><span class="wd">May 11–17</span><span class="wft c-rs">Full Recovery</span></div>
+      <div class="wt"><span class="tc t-rn">🏃 <span>0 mi</span></span><span class="tc t-bk">🚴 <span>8 mi</span></span><span class="tc t-sw">🏊 <span>600 yd</span></span></div>
+      <div class="days">
+        <div class="dr"><span class="dl">MON</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Full Rest — sleep, nutrition</span></div></div></div>
+        <div class="dr"><span class="dl">TUE</span><div class="sb"><div class="sm c-rs"><span class="si">🚶</span><span class="sl">Easy walk only</span><span class="sv">20 min</span></div></div></div>
+        <div class="dr"><span class="dl">WED</span><div class="sb"><div class="sm c-sw"><span class="si">🏊</span><span class="sl">Pool — easy freestyle, no drills</span><span class="sv">600 yd</span></div><div class="sd">Just move through water. No flip turns. Breathe, relax, enjoy. Zero effort.</div></div></div>
+        <div class="dr"><span class="dl">THU</span><div class="sb"><div class="sm c-rs"><span class="si">🧘</span><span class="sl">Yoga / full-body stretch</span><span class="sv">30 min</span></div></div></div>
+        <div class="dr"><span class="dl">FRI</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Full Rest</span></div></div></div>
+        <div class="dr"><span class="dl">SAT</span><div class="sb"><div class="sm c-bk"><span class="si">🚴</span><span class="sl">Easy flat spin — no hills</span><span class="sv">8 mi</span></div><div class="sd">~30 min. Zone 1 only. Cadence 85–90 rpm. HR below 120 bpm. No effort.</div></div></div>
+        <div class="dr"><span class="dl">SUN</span><div class="sb"><div class="sm c-rs"><span class="si">🚶</span><span class="sl">Easy walk + foam roll</span><span class="sv">20 min</span></div></div></div>
+      </div>
+      <div class="wnote"><strong>Priority:</strong> Sleep 8–9 hrs. Eat full meals — don't restrict calories, your body is actively rebuilding tissue from Peru.</div>
+    </div>
+
+    <!-- W2 -->
+    <div class="wc">
+      <div class="wh"><span class="wn">WEEK 2</span><span class="wd">May 18–24</span><span class="wft c-rs">Active Recovery</span></div>
+      <div class="wt"><span class="tc t-rn">🏃 <span>2 mi</span></span><span class="tc t-bk">🚴 <span>10 mi</span></span><span class="tc t-sw">🏊 <span>800 yd</span></span></div>
+      <div class="days">
+        <div class="dr"><span class="dl">MON</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">TUE</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">First jog — no pace target</span><span class="sv">2 mi</span></div><div class="sd">Walk/jog intervals ok. If legs feel heavy, cut to 1 mi. Zero ego.</div></div></div>
+        <div class="dr"><span class="dl">WED</span><div class="sb"><div class="sm c-sw"><span class="si">🏊</span><span class="sl">Easy + KICK intro</span><span class="sv">800 yd</span></div><div class="sd">400 yd easy freestyle · 4×50 yd KICK SET with board (20 sec rest each) · no flip turns</div></div></div>
+        <div class="dr"><span class="dl">THU</span><div class="sb"><div class="sm c-rs"><span class="si">🧘</span><span class="sl">Hip flexor & calf mobility</span><span class="sv">25 min</span></div></div></div>
+        <div class="dr"><span class="dl">FRI</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">SAT</span><div class="sb"><div class="sm c-bk"><span class="si">🚴</span><span class="sl">Easy flat ride</span><span class="sv">10 mi</span></div><div class="sd">~40 min. Zone 1. Flat route. No surges. Just spin and breathe.</div></div></div>
+        <div class="dr"><span class="dl">SUN</span><div class="sb"><div class="sm c-rs"><span class="si">🧘</span><span class="sl">Full body stretch + foam roll</span><span class="sv">20 min</span></div></div></div>
+      </div>
+      <div class="wnote"><strong>Run check:</strong> If legs still feel heavy after Tuesday's jog, repeat Week 1 completely. No shame — your body knows what it needs.</div>
+    </div>
+
+    <!-- W3 -->
+    <div class="wc">
+      <div class="wh"><span class="wn">WEEK 3</span><span class="wd">May 25–31</span><span class="wft c-rs">Recovery+</span></div>
+      <div class="wt"><span class="tc t-rn">🏃 <span>3 mi</span></span><span class="tc t-bk">🚴 <span>14 mi</span></span><span class="tc t-sw">🏊 <span>1,200 yd</span></span></div>
+      <div class="days">
+        <div class="dr"><span class="dl">MON</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">TUE</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Easy conversational run</span><span class="sv">3 mi</span></div><div class="sd">Zone 2. Full sentences the whole way. If you're gasping, slow down.</div></div></div>
+        <div class="dr"><span class="dl">WED</span><div class="sb"><div class="sm c-sw"><span class="si">🏊</span><span class="sl">Technique session</span><span class="sv">1,200 yd</span></div><div class="sd">200 yd easy warm-up · 4×100 yd CATCH-UP drill (20 sec rest) · 4×50 yd FINGERTIP DRAG (15 sec rest) · 200 yd easy cool-down</div></div></div>
+        <div class="dr"><span class="dl">THU</span><div class="sb"><div class="sm c-st"><span class="si">💪</span><span class="sl">Light bodyweight: squats, lunges, planks</span><span class="sv">20 min</span></div><div class="sd">2×15 bodyweight squats · 2×10 reverse lunges · 3×30 sec plank. Form focus only.</div></div></div>
+        <div class="dr"><span class="dl">FRI</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">SAT</span><div class="sb"><div class="sm c-bk"><span class="si">🚴</span><span class="sl">Easy ride — slight rolling ok</span><span class="sv">14 mi</span></div><div class="sd">~55 min. Zone 1–2. Cadence focus 88–92 rpm. No big climbs yet.</div></div></div>
+        <div class="dr"><span class="dl">SUN</span><div class="sb"><div class="sm c-rs"><span class="si">🧘</span><span class="sl">Mobility / foam roll</span><span class="sv">20 min</span></div></div></div>
+      </div>
+      <div class="wnote"><strong>Green light check:</strong> No lingering soreness, good energy, sleeping well → Phase 2 starts Monday. If not, extend Phase 1 one more week.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ PHASE 2 ══════════════ -->
+<div class="pc" id="p2">
+  <div class="ph" style="--pc:var(--p2)"><div><div class="pt">PHASE 2 — BASE BUILDING</div><div class="ps">Rebuild all 3 disciplines. Introduce HYROX movements. Stay fully aerobic — Zone 2 only.</div></div><div class="pwb">WKS 4–10 · JUN 1–JUL 19</div></div>
+  <div class="wg">
+
+    <!-- W4 -->
+    <div class="wc">
+      <div class="wh"><span class="wn">WEEK 4</span><span class="wd">Jun 1–7</span><span class="wft c-sw">Base Start</span></div>
+      <div class="wt"><span class="tc t-rn">🏃 <span>9 mi</span></span><span class="tc t-bk">🚴 <span>22 mi</span></span><span class="tc t-sw">🏊 <span>1,800 yd</span></span></div>
+      <div class="days">
+        <div class="dr"><span class="dl">MON</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">TUE</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Easy run Z2</span><span class="sv">4 mi</span></div><div class="sd">Conversational pace. HR 130–145 bpm. No strides yet — just build the base.</div></div></div>
+        <div class="dr"><span class="dl">WED</span><div class="sb"><div class="sm c-sw"><span class="si">🏊</span><span class="sl">Technique pool session</span><span class="sv">1,800 yd</span></div><div class="sd">300 yd easy warm-up · 6×50 yd CATCH-UP (20 sec rest) · 6×50 yd FINGERTIP DRAG (15 sec rest) · 4×100 yd BILATERAL breathing (30 sec rest) · 200 yd easy cool-down</div></div></div>
+        <div class="dr"><span class="dl">THU</span><div class="sb"><div class="sm c-st"><span class="si">💪</span><span class="sl">HYROX intro: row 500m + ski erg 500m + wall balls</span><span class="sv">30 min</span></div><div class="sd">Learn technique on rower & ski erg before adding intensity. Wall balls 10–14 lb light.</div></div></div>
+        <div class="dr"><span class="dl">FRI</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest / easy walk</span></div></div></div>
+        <div class="dr"><span class="dl">SAT</span><div class="sb"><div class="sm c-bk"><span class="si">🚴</span><span class="sl">Long ride Z2 — flat to rolling</span><span class="sv">22 mi</span></div><div class="sd">~75 min. Cadence 88–92 rpm. Zone 2 entire ride. Drink electrolytes every 15 min.</div></div></div>
+        <div class="dr"><span class="dl">SUN</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Easy long run Z2</span><span class="sv">5 mi</span></div><div class="sd">Slow and steady. Aerobic base run — conversational the entire way.</div></div></div>
+      </div>
+      <div class="wnote"><strong>Zone 2 rule all Phase 2:</strong> You must be able to speak full sentences without gasping. If not, slow down — no exceptions.</div>
+    </div>
+
+    <!-- W5 -->
+    <div class="wc">
+      <div class="wh"><span class="wn">WEEK 5</span><span class="wd">Jun 8–14</span><span class="wft c-sw">Base Build</span></div>
+      <div class="wt"><span class="tc t-rn">🏃 <span>11 mi</span></span><span class="tc t-bk">🚴 <span>26 mi</span></span><span class="tc t-sw">🏊 <span>2,200 yd</span></span></div>
+      <div class="days">
+        <div class="dr"><span class="dl">MON</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">TUE</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Easy run + 4 strides</span><span class="sv">4.5 mi</span></div><div class="sd">4 mi easy Z2 → finish with 4×20 sec strides (smooth acceleration, float, decelerate). Walk 60 sec between.</div></div></div>
+        <div class="dr"><span class="dl">WED</span><div class="sb"><div class="sm c-sw"><span class="si">🏊</span><span class="sl">Drill + endurance set</span><span class="sv">2,200 yd</span></div><div class="sd">400 yd warm-up · 6×50 yd FIST drill (20 sec rest) · 4×100 yd PULL BUOY easy (30 sec rest) · 6×50 yd KICK board (20 sec rest) · 300 yd easy cool-down</div></div></div>
+        <div class="dr"><span class="dl">THU</span><div class="sb"><div class="sm c-st"><span class="si">💪</span><span class="sl">HYROX: 1000m row + 1000m ski erg + sled push</span><span class="sv">35 min</span></div><div class="sd">Sled push: low hips, drive with legs. 3×20m reps with full rest between. Learn form before loading weight.</div></div></div>
+        <div class="dr"><span class="dl">FRI</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">SAT</span><div class="sb"><div class="sm c-bk"><span class="si">🚴</span><span class="sl">Long ride Z2 + nutrition practice</span><span class="sv">26 mi</span></div><div class="sd">~90 min. Practice race nutrition: electrolytes every 15 min, test a gel at 45 min mark. Zone 2 entire ride.</div></div></div>
+        <div class="dr"><span class="dl">SUN</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Easy long run</span><span class="sv">6.5 mi</span></div><div class="sd">Zone 2. Time on feet matters more than pace right now. HR 130–145.</div></div></div>
+      </div>
+      <div class="wnote">Learn ski erg and rowing technique before adding intensity — proper form now prevents injury in Phase 3.</div>
+    </div>
+
+    <!-- W6 RECOVERY -->
+    <div class="wc">
+      <div class="wh"><span class="wn">WEEK 6</span><span class="wd">Jun 15–21</span><span class="wft c-rs">↓ Recovery Week</span></div>
+      <div class="wt"><span class="tc t-rn">🏃 <span>7 mi</span></span><span class="tc t-bk">🚴 <span>17 mi</span></span><span class="tc t-sw">🏊 <span>1,400 yd</span></span></div>
+      <div class="days">
+        <div class="dr"><span class="dl">MON</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">TUE</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Easy run — cut 30%</span><span class="sv">3 mi</span></div><div class="sd">Zone 1–2 only. Truly easy. No strides this week.</div></div></div>
+        <div class="dr"><span class="dl">WED</span><div class="sb"><div class="sm c-sw"><span class="si">🏊</span><span class="sl">Easy swim — no hard drills</span><span class="sv">1,400 yd</span></div><div class="sd">400 yd easy · 6×50 yd CATCH-UP easy (15 sec rest) · 400 yd PULL BUOY easy · 200 yd easy cool-down</div></div></div>
+        <div class="dr"><span class="dl">THU</span><div class="sb"><div class="sm c-st"><span class="si">💪</span><span class="sl">Bodyweight mobility only</span><span class="sv">20 min</span></div><div class="sd">Hip circles, leg swings, glute bridges, calf raises. No heavy loading this week.</div></div></div>
+        <div class="dr"><span class="dl">FRI</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">SAT</span><div class="sb"><div class="sm c-bk"><span class="si">🚴</span><span class="sl">Easy recovery ride</span><span class="sv">17 mi</span></div><div class="sd">~60 min. Zone 1 only. Spin freely. No pushing.</div></div></div>
+        <div class="dr"><span class="dl">SUN</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Easy run + foam roll</span><span class="sv">4 mi</span></div><div class="sd">Very easy. Follow with 15 min foam roll: quads, IT band, calves, glutes.</div></div></div>
+      </div>
+      <div class="wnote"><strong>Every 3rd week = recovery week.</strong> Drop all volume 30%. Fitness is absorbed during rest, not during training. Don't skip this.</div>
+    </div>
+
+    <!-- W7 -->
+    <div class="wc">
+      <div class="wh"><span class="wn">WEEK 7</span><span class="wd">Jun 22–28</span><span class="wft c-bk">Base Build</span></div>
+      <div class="wt"><span class="tc t-rn">🏃 <span>13 mi</span></span><span class="tc t-bk">🚴 <span>32 mi</span></span><span class="tc t-sw">🏊 <span>2,600 yd</span></span></div>
+      <div class="days">
+        <div class="dr"><span class="dl">MON</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">TUE</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Easy run + 6 strides</span><span class="sv">5 mi</span></div><div class="sd">4 mi easy Z2 → 6×20 sec strides (smooth acceleration, float, walk 60 sec between). Legs should feel springy.</div></div></div>
+        <div class="dr"><span class="dl">WED</span><div class="sb"><div class="sm c-sw"><span class="si">🏊</span><span class="sl">Endurance + DESCEND sets</span><span class="sv">2,600 yd</span></div><div class="sd">400 yd warm-up · 4×200 yd PULL BUOY (30 sec rest) · 8×50 yd BILATERAL breathing (15 sec rest) · 4×100 yd DESCEND (each 100 progressively faster, 30 sec rest) · 200 yd cool-down</div></div></div>
+        <div class="dr"><span class="dl">THU</span><div class="sb"><div class="sm c-st"><span class="si">💪</span><span class="sl">HYROX circuit: burpees, lunges, row, ski</span><span class="sv">40 min</span></div><div class="sd">3 rounds: 10 burpee broad jumps + 20 walking lunges + 1000m row + 500m ski erg. 2 min rest between rounds.</div></div></div>
+        <div class="dr"><span class="dl">FRI</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">SAT</span><div class="sb"><div class="sm c-bk"><span class="si">🚴</span><span class="sl">Long ride Z2 — pick up final 20 min</span><span class="sv">32 mi</span></div><div class="sd">~2 hrs mostly flat. Last 20 min pick to Z3 to simulate fatigue riding. Nutrition every 45 min.</div></div></div>
+        <div class="dr"><span class="dl">SUN</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Easy long run — marathon base</span><span class="sv">8 mi</span></div><div class="sd">Zone 2. MCM long run base begins. This run will grow every Sunday. Keep it easy.</div></div></div>
+      </div>
+      <div class="wnote">DESCEND sets teach pace control — critical for not blowing up in the first 400m of Florida's swim start.</div>
+    </div>
+
+    <!-- W8 -->
+    <div class="wc">
+      <div class="wh"><span class="wn">WEEK 8</span><span class="wd">Jun 29–Jul 5</span><span class="wft c-rn">Marathon Base</span></div>
+      <div class="wt"><span class="tc t-rn">🏃 <span>15 mi</span></span><span class="tc t-bk">🚴 <span>38 mi</span></span><span class="tc t-sw">🏊 <span>3,000 yd</span></span></div>
+      <div class="days">
+        <div class="dr"><span class="dl">MON</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">TUE</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Easy run Z2</span><span class="sv">5 mi</span></div><div class="sd">Comfortable aerobic pace. MCM training officially underway.</div></div></div>
+        <div class="dr"><span class="dl">WED</span><div class="sb"><div class="sm c-sw"><span class="si">🏊</span><span class="sl">Endurance + SIGHTING intro</span><span class="sv">3,000 yd</span></div><div class="sd">500 yd warm-up · 3×400 yd steady (45 sec rest) · 8×50 yd SIGHTING drill (lift eyes every 6 strokes, 15 sec rest) · 6×50 yd KICK board · 200 yd easy cool-down</div></div></div>
+        <div class="dr"><span class="dl">THU</span><div class="sb"><div class="sm c-st"><span class="si">💪</span><span class="sl">HYROX full 8-station intro (light load)</span><span class="sv">45 min</span></div><div class="sd">1000m ski erg · sled push 4×20m · sled pull 4×20m · burpee broad jump 4×10m · row 1000m · farmer carry 2×20m · sandbag lunge 4×10m · wall balls 50 reps. Light weight, form focus.</div></div></div>
+        <div class="dr"><span class="dl">FRI</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">SAT</span><div class="sb"><div class="sm c-bk"><span class="si">🚴</span><span class="sl">Long ride Z2 — rolling terrain ok</span><span class="sv">38 mi</span></div><div class="sd">~2:15 hrs. Practice race nutrition: gel + electrolytes every 45 min. Test your race-day products now.</div></div></div>
+        <div class="dr"><span class="dl">SUN</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Long run — marathon base</span><span class="sv">10 mi</span></div><div class="sd">Zone 2 entire run. First double-digit long run. Take a gel at mile 6. Check legs — they should feel strong.</div></div></div>
+      </div>
+      <div class="wnote"><strong>MCM is 16 weeks away from July 6.</strong> The Sunday long run is your most important session each week. Protect it — never skip it.</div>
+    </div>
+
+    <!-- W9 RECOVERY -->
+    <div class="wc">
+      <div class="wh"><span class="wn">WEEK 9</span><span class="wd">Jul 6–12</span><span class="wft c-rs">↓ Recovery Week</span></div>
+      <div class="wt"><span class="tc t-rn">🏃 <span>10 mi</span></span><span class="tc t-bk">🚴 <span>24 mi</span></span><span class="tc t-sw">🏊 <span>2,000 yd</span></span></div>
+      <div class="days">
+        <div class="dr"><span class="dl">MON</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">TUE</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Easy run — cut 30%</span><span class="sv">4 mi</span></div><div class="sd">Zone 1–2. Very easy. No strides. Your legs earned this.</div></div></div>
+        <div class="dr"><span class="dl">WED</span><div class="sb"><div class="sm c-sw"><span class="si">🏊</span><span class="sl">Easy swim — technique maintenance</span><span class="sv">2,000 yd</span></div><div class="sd">500 yd easy · 6×100 yd PULL BUOY easy (30 sec rest) · 4×50 yd FINGERTIP DRAG (15 sec rest) · 300 yd easy cool-down</div></div></div>
+        <div class="dr"><span class="dl">THU</span><div class="sb"><div class="sm c-st"><span class="si">💪</span><span class="sl">Light — hip mobility & glute activation</span><span class="sv">25 min</span></div><div class="sd">Clamshells, glute bridges, hip flexor stretch, band walks. Low intensity only.</div></div></div>
+        <div class="dr"><span class="dl">FRI</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">SAT</span><div class="sb"><div class="sm c-bk"><span class="si">🚴</span><span class="sl">Easy ride — flat only</span><span class="sv">24 mi</span></div><div class="sd">~80 min. Zone 1 only. Spin, recover, enjoy the ride.</div></div></div>
+        <div class="dr"><span class="dl">SUN</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Easy long run + full foam roll</span><span class="sv">6 mi</span></div><div class="sd">Shorter intentionally. Zone 2. Follow with 15 min foam roll: quads, IT band, calves, glutes.</div></div></div>
+      </div>
+      <div class="wnote">You'll feel like you're losing fitness — you're not. You're absorbing the gains from Weeks 7–8. Trust the process completely.</div>
+    </div>
+
+    <!-- W10 -->
+    <div class="wc">
+      <div class="wh"><span class="wn">WEEK 10</span><span class="wd">Jul 13–19</span><span class="wft c-br">First Brick!</span></div>
+      <div class="wt"><span class="tc t-rn">🏃 <span>17 mi</span></span><span class="tc t-bk">🚴 <span>45 mi</span></span><span class="tc t-sw">🏊 <span>3,400 yd</span></span></div>
+      <div class="days">
+        <div class="dr"><span class="dl">MON</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">TUE</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Easy run + 6 strides</span><span class="sv">5 mi</span></div><div class="sd">4 mi easy Z2 + 6×20 sec strides. Coming out of recovery week — legs should feel springy and fresh.</div></div></div>
+        <div class="dr"><span class="dl">WED</span><div class="sb"><div class="sm c-sw"><span class="si">🏊</span><span class="sl">Endurance + NEGATIVE SPLIT sets</span><span class="sv">3,400 yd</span></div><div class="sd">500 yd warm-up · 4×400 yd NEGATIVE SPLIT (2nd 200 faster than 1st, 60 sec rest) · 6×50 yd SIGHTING (15 sec rest) · 4×100 yd PULL BUOY easy · 200 yd cool-down</div></div></div>
+        <div class="dr"><span class="dl">THU</span><div class="sb"><div class="sm c-st"><span class="si">💪</span><span class="sl">HYROX full 8-station — moderate load</span><span class="sv">50 min</span></div><div class="sd">Increase sled weight vs Week 8. Wall balls 75 reps. Full circuit with 1km run between each station. Simulate race flow.</div></div></div>
+        <div class="dr"><span class="dl">FRI</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">SAT</span><div class="sb"><div class="sm c-br"><span class="si">🔥</span><span class="sl">FIRST BRICK: Ride → Run</span><span class="sv">30 mi + 1.5 mi</span></div><div class="sd">Ride 30 mi (~1:45) Zone 2 → immediate transition → run 1.5 mi EASY. First 10 min will feel dead-legged — that's the point. Don't panic, push through it. That feeling improves every brick.</div></div></div>
+        <div class="dr"><span class="dl">SUN</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Long run — marathon base</span><span class="sv">10.5 mi</span></div><div class="sd">Zone 2 throughout. Your longest run to date. Take a gel at mile 7. Walk 1 min at mile 5 if needed.</div></div></div>
+      </div>
+      <div class="wnote"><strong>First brick!</strong> The dead-leg feeling after dismounting is exactly what you're training your body to overcome. It gets better every single brick from here.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════ PHASE 3 ══════════════ -->
+<div class="pc" id="p3">
+  <div class="ph" style="--pc:var(--p3)"><div><div class="pt">PHASE 3 — BUILD</div><div class="ps">Peak volume. Long bricks, long runs, quality swims. This is where sub-7 Florida is earned.</div></div><div class="pwb">WKS 11–18 · JUL 20–SEP 13</div></div>
+  <div class="wg">
+
+    <!-- W11 -->
+    <div class="wc">
+      <div class="wh"><span class="wn">WEEK 11</span><span class="wd">Jul 20–26</span><span class="wft c-bk">Build</span></div>
+      <div class="wt"><span class="tc t-rn">🏃 <span>24 mi</span></span><span class="tc t-bk">🚴 <span>58 mi</span></span><span class="tc t-sw">🏊 <span>4,000 yd</span></span></div>
+      <div class="days">
+        <div class="dr"><span class="dl">MON</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">TUE</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Intervals: 4×8 min Z3</span><span class="sv">7 mi</span></div><div class="sd">1.5 mi warm-up · 4×8 min at Z3 (comfortably hard, 10K effort) with 90 sec easy jog recovery · 1 mi cool-down</div></div></div>
+        <div class="dr"><span class="dl">WED</span><div class="sb"><div class="sm c-sw"><span class="si">🏊</span><span class="sl">Threshold + pull sets</span><span class="sv">4,000 yd</span></div><div class="sd">600 yd warm-up · 4×500 yd PULL BUOY steady (60 sec rest) · 8×50 yd TEMPO race-pace (15 sec rest) · 6×50 yd KICK board · 200 yd cool-down</div></div></div>
+        <div class="dr"><span class="dl">THU</span><div class="sb"><div class="sm c-st"><span class="si">💪</span><span class="sl">HYROX — increase all loads</span><span class="sv">50 min</span></div><div class="sd">Heavy sled push/pull. 100 wall balls. 1500m ski erg. 1500m row. Full circuit. Add 10% weight vs Week 10.</div></div></div>
+        <div class="dr"><span class="dl">FRI</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">SAT</span><div class="sb"><div class="sm c-br"><span class="si">🔥</span><span class="sl">Brick: Long ride + run</span><span class="sv">38 mi + 3 mi</span></div><div class="sd">Ride 38 mi (~2:15) Z2 → last 20 min at Z3 → run 3 mi easy off bike. Run first mile very easy, miles 2–3 at Z2.</div></div></div>
+        <div class="dr"><span class="dl">SUN</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Long run — marathon build</span><span class="sv">14 mi</span></div><div class="sd">Zone 2 entire run. Take gel at mile 8. Walk 1 min every 5 miles if needed.</div></div></div>
+      </div>
+      <div class="wnote">First real intensity week. Tuesday intervals should feel hard but controlled — not gasping. Run off Saturday brick at easy pace only, always.</div>
+    </div>
+
+    <!-- W12 -->
+    <div class="wc">
+      <div class="wh"><span class="wn">WEEK 12</span><span class="wd">Jul 27–Aug 2</span><span class="wft c-rn">Build</span></div>
+      <div class="wt"><span class="tc t-rn">🏃 <span>27 mi</span></span><span class="tc t-bk">🚴 <span>66 mi</span></span><span class="tc t-sw">🏊 <span>4,400 yd</span></span></div>
+      <div class="days">
+        <div class="dr"><span class="dl">MON</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">TUE</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Tempo run</span><span class="sv">7.5 mi</span></div><div class="sd">1.5 mi warm-up · 20 min tempo (Z3–4, marathon effort) · 1.5 mi cool-down · 4×20 sec strides after cool-down</div></div></div>
+        <div class="dr"><span class="dl">WED</span><div class="sb"><div class="sm c-sw"><span class="si">🏊</span><span class="sl">Race-pace sets + SIGHTING</span><span class="sv">4,400 yd</span></div><div class="sd">600 yd warm-up · 6×200 yd TEMPO race-pace (30 sec rest) · 4×100 yd DESCEND (30 sec rest) · 8×50 yd SIGHTING every 6 strokes (15 sec rest) · 6×50 yd FIST · 200 yd cool-down</div></div></div>
+        <div class="dr"><span class="dl">THU</span><div class="sb"><div class="sm c-st"><span class="si">💪</span><span class="sl">HYROX full sim — 60% race intensity</span><span class="sv">55 min</span></div><div class="sd">All 8 stations with 1km run segments. Goal: complete the circuit without stopping. Note your weakest stations.</div></div></div>
+        <div class="dr"><span class="dl">FRI</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest / easy walk</span></div></div></div>
+        <div class="dr"><span class="dl">SAT</span><div class="sb"><div class="sm c-br"><span class="si">🔥</span><span class="sl">Brick: Long ride + run</span><span class="sv">42 mi + 4 mi</span></div><div class="sd">Ride 42 mi (~2:30) → push last 30 min to Z3 → run 4 mi off bike (easy 10 min then Z2 pace).</div></div></div>
+        <div class="dr"><span class="dl">SUN</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Long run — marathon build</span><span class="sv">15.5 mi</span></div><div class="sd">Zone 2 the whole way. Gels at miles 6 and 11. Approaching half-marathon+ distance. Time on feet is the goal.</div></div></div>
+      </div>
+      <div class="wnote">Long runs approaching half-marathon distance. Keep genuinely easy — you have a full 26.2 to run on Oct 25.</div>
+    </div>
+
+    <!-- W13 RECOVERY -->
+    <div class="wc">
+      <div class="wh"><span class="wn">WEEK 13</span><span class="wd">Aug 3–9</span><span class="wft c-rs">↓ Recovery Week</span></div>
+      <div class="wt"><span class="tc t-rn">🏃 <span>17 mi</span></span><span class="tc t-bk">🚴 <span>38 mi</span></span><span class="tc t-sw">🏊 <span>2,800 yd</span></span></div>
+      <div class="days">
+        <div class="dr"><span class="dl">MON</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">TUE</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Easy run — cut 30%</span><span class="sv">5 mi</span></div><div class="sd">Zone 2 only. No tempo, no intervals. Just breathe and enjoy the lighter load.</div></div></div>
+        <div class="dr"><span class="dl">WED</span><div class="sb"><div class="sm c-sw"><span class="si">🏊</span><span class="sl">Easy swim — technique refresh</span><span class="sv">2,800 yd</span></div><div class="sd">500 yd easy · 6×100 yd CATCH-UP easy (20 sec rest) · 4×100 yd PULL BUOY easy (30 sec rest) · 6×50 yd BILATERAL (15 sec rest) · 200 yd cool-down. No hard effort.</div></div></div>
+        <div class="dr"><span class="dl">THU</span><div class="sb"><div class="sm c-st"><span class="si">💪</span><span class="sl">Light — glutes, hip flexors, core</span><span class="sv">30 min</span></div><div class="sd">Side-lying clams, hip bridges, dead bugs, Copenhagen planks. Injury prevention focus only.</div></div></div>
+        <div class="dr"><span class="dl">FRI</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">SAT</span><div class="sb"><div class="sm c-bk"><span class="si">🚴</span><span class="sl">Easy ride — no brick this week</span><span class="sv">38 mi</span></div><div class="sd">~2 hrs, Zone 1–2. No brick. Let legs absorb Phase 3 stress from Weeks 11–12.</div></div></div>
+        <div class="dr"><span class="dl">SUN</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Easy long run</span><span class="sv">12 mi</span></div><div class="sd">Shorter intentionally. Zone 2. Foam roll 15 min immediately after — quads, IT band, calves, glutes.</div></div></div>
+      </div>
+      <div class="wnote">Don't skip this week because you feel strong. That feeling IS the recovery working. Weeks 14–15 are the hardest in the entire plan.</div>
+    </div>
+
+    <!-- W14 -->
+    <div class="wc">
+      <div class="wh"><span class="wn">WEEK 14</span><span class="wd">Aug 10–16</span><span class="wft c-bk">Peak Bike</span></div>
+      <div class="wt"><span class="tc t-rn">🏃 <span>30 mi</span></span><span class="tc t-bk">🚴 <span>78 mi</span></span><span class="tc t-sw">🏊 <span>5,000 yd</span></span></div>
+      <div class="days">
+        <div class="dr"><span class="dl">MON</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">TUE</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Intervals: 5×6 min Z3–4</span><span class="sv">8 mi</span></div><div class="sd">1.5 mi warm-up · 5×6 min at Z3–4 (half-marathon effort) with 2 min easy jog recovery · 1.5 mi cool-down</div></div></div>
+        <div class="dr"><span class="dl">WED</span><div class="sb"><div class="sm c-sw"><span class="si">🏊</span><span class="sl">Long endurance + threshold</span><span class="sv">5,000 yd</span></div><div class="sd">800 yd warm-up · 2×1000 yd steady (90 sec rest) · 6×100 yd TEMPO race-pace (20 sec rest) · 4×100 yd DESCEND (30 sec rest) · 8×50 yd SIGHTING · 200 yd cool-down</div></div></div>
+        <div class="dr"><span class="dl">THU</span><div class="sb"><div class="sm c-st"><span class="si">💪</span><span class="sl">HYROX race simulation 75%</span><span class="sv">60 min</span></div><div class="sd">Full 8 stations + run. Increase sled weight. Target: complete without stopping stations. Time yourself vs Week 12.</div></div></div>
+        <div class="dr"><span class="dl">FRI</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">SAT</span><div class="sb"><div class="sm c-br"><span class="si">🔥</span><span class="sl">Brick: Peak long ride + run</span><span class="sv">50 mi + 4 mi</span></div><div class="sd">Ride 50 mi (~3 hrs) Z2–3. Full race nutrition every 45 min. → run 4 mi. Practice entire nutrition strategy — test what you'll use in Florida.</div></div></div>
+        <div class="dr"><span class="dl">SUN</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Long run — peak marathon build</span><span class="sv">18 mi</span></div><div class="sd">Zone 2. Gels at miles 7 and 13. Walk 1 min at miles 9 and 15 if needed. This run proves you can run MCM.</div></div></div>
+      </div>
+      <div class="wnote"><strong>50-mile ride:</strong> Practice your complete race nutrition strategy. Whatever you plan to eat in Florida, test it now on this ride.</div>
+    </div>
+
+    <!-- W15 PEAK -->
+    <div class="wc">
+      <div class="wh"><span class="wn">WEEK 15</span><span class="wd">Aug 17–23</span><span class="wft c-rn">Peak Week ⭐</span></div>
+      <div class="wt"><span class="tc t-rn">🏃 <span>33 mi</span></span><span class="tc t-bk">🚴 <span>84 mi</span></span><span class="tc t-sw">🏊 <span>5,200 yd</span></span></div>
+      <div class="days">
+        <div class="dr"><span class="dl">MON</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">TUE</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Tempo run — hardest run of season</span><span class="sv">8.5 mi</span></div><div class="sd">1.5 mi warm-up · 30 min tempo (marathon race effort, Z3–4) · 1.5 mi cool-down. Controlled hard — not a sprint.</div></div></div>
+        <div class="dr"><span class="dl">WED</span><div class="sb"><div class="sm c-sw"><span class="si">🏊</span><span class="sl">Peak swim — open water simulation</span><span class="sv">5,200 yd</span></div><div class="sd">800 yd warm-up · 1×2000 yd NEGATIVE SPLIT at race pace (1st 1000 easy, 2nd 1000 race pace) · 6×100 yd TEMPO (20 sec rest) · 8×50 yd SIGHTING + BILATERAL · 200 yd cool-down. Wear wetsuit if available.</div></div></div>
+        <div class="dr"><span class="dl">THU</span><div class="sb"><div class="sm c-st"><span class="si">💪</span><span class="sl">HYROX — full 8 stations at 80%</span><span class="sv">65 min</span></div><div class="sd">Full race-format simulation. Heavy sled. 100 wall balls. 1500m ski erg. Time your full circuit and compare to Week 12.</div></div></div>
+        <div class="dr"><span class="dl">FRI</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">SAT</span><div class="sb"><div class="sm c-br"><span class="si">🔥</span><span class="sl">Brick: Longest ride + run</span><span class="sv">54 mi + 4.5 mi</span></div><div class="sd">Ride 54 mi (~3:15). Your longest ride. Push miles 30–45 to Z3. → 4.5 mi run holding 10:30–11:00/mile. This is your Florida preview.</div></div></div>
+        <div class="dr"><span class="dl">SUN</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Peak long run ⭐</span><span class="sv">20 mi</span></div><div class="sd">Your longest run of the entire season. Zone 2 entire way. Gels at miles 7, 13, 18. Walk 1 min every 5 miles. This run proves you can run MCM and Florida.</div></div></div>
+      </div>
+      <div class="wnote"><strong>⭐ Peak week.</strong> 20-mile run + 54-mile brick in one week. This is intentionally your hardest week. After this, training eases as races approach.</div>
+    </div>
+
+    <!-- W16 RECOVERY -->
+    <div class="wc">
+      <div class="wh"><span class="wn">WEEK 16</span><span class="wd">Aug 24–30</span><span class="wft c-rs">↓ Recovery Week</span></div>
+      <div class="wt"><span class="tc t-rn">🏃 <span>20 mi</span></span><span class="tc t-bk">🚴 <span>46 mi</span></span><span class="tc t-sw">🏊 <span>3,000 yd</span></span></div>
+      <div class="days">
+        <div class="dr"><span class="dl">MON</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Full rest — you earned it</span></div></div></div>
+        <div class="dr"><span class="dl">TUE</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Easy run — cut 30%</span><span class="sv">6 mi</span></div><div class="sd">Zone 1–2 only. No tempo. Your legs need to absorb Week 15.</div></div></div>
+        <div class="dr"><span class="dl">WED</span><div class="sb"><div class="sm c-sw"><span class="si">🏊</span><span class="sl">Easy technique swim</span><span class="sv">3,000 yd</span></div><div class="sd">600 yd easy · 6×100 yd PULL BUOY easy (30 sec rest) · 6×50 yd CATCH-UP (15 sec rest) · 6×50 yd FIST (15 sec rest) · 300 yd easy cool-down. No hard effort.</div></div></div>
+        <div class="dr"><span class="dl">THU</span><div class="sb"><div class="sm c-st"><span class="si">💪</span><span class="sl">Light mobility & activation only</span><span class="sv">25 min</span></div><div class="sd">Hip flexor release, thoracic rotation, shoulder circles, ankle mobility. No heavy loading.</div></div></div>
+        <div class="dr"><span class="dl">FRI</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">SAT</span><div class="sb"><div class="sm c-bk"><span class="si">🚴</span><span class="sl">Easy ride — no brick</span><span class="sv">46 mi</span></div><div class="sd">~2:30 hrs. Zone 1–2. Flat route. Just spin and recover. No intensity.</div></div></div>
+        <div class="dr"><span class="dl">SUN</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Long run — recovery volume</span><span class="sv">14 mi</span></div><div class="sd">Shorter than last week intentionally. Zone 2. Last long run before HYROX taper begins next week.</div></div></div>
+      </div>
+      <div class="wnote">Last full recovery before HYROX sharpening. Legs should feel surprisingly good by Sunday — that's the signal Phase 3 worked.</div>
+    </div>
+
+    <!-- W17 -->
+    <div class="wc">
+      <div class="wh"><span class="wn">WEEK 17</span><span class="wd">Aug 31–Sep 6</span><span class="wft c-hx">HYROX Sharp</span></div>
+      <div class="wt"><span class="tc t-rn">🏃 <span>22 mi</span></span><span class="tc t-bk">🚴 <span>52 mi</span></span><span class="tc t-sw">🏊 <span>3,600 yd</span></span></div>
+      <div class="days">
+        <div class="dr"><span class="dl">MON</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">TUE</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Intervals — short and fast</span><span class="sv">7 mi</span></div><div class="sd">1 mi warm-up · 8×400m at 5K effort (90 sec jog recovery) · 1 mi cool-down. Sharp but controlled — prime legs for HYROX.</div></div></div>
+        <div class="dr"><span class="dl">WED</span><div class="sb"><div class="sm c-sw"><span class="si">🏊</span><span class="sl">Swim maintenance + race pace</span><span class="sv">3,600 yd</span></div><div class="sd">600 yd warm-up · 6×200 yd TEMPO race-pace (30 sec rest) · 6×100 yd NEGATIVE SPLIT (45 sec rest) · 8×50 yd SIGHTING · 200 yd cool-down</div></div></div>
+        <div class="dr"><span class="dl">THU</span><div class="sb"><div class="sm c-hx"><span class="si">🏋️</span><span class="sl">HYROX full race sim — 90%</span><span class="sv">75 min</span></div><div class="sd">Full race format: all 8 stations + 1km run between each. Race weight on sled. 100 wall balls. Time yourself — dress rehearsal.</div></div></div>
+        <div class="dr"><span class="dl">FRI</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">SAT</span><div class="sb"><div class="sm c-bk"><span class="si">🚴</span><span class="sl">Moderate ride</span><span class="sv">38 mi</span></div><div class="sd">~2 hrs. Mostly Zone 2. Keep legs moving without stressing them before taper begins.</div></div></div>
+        <div class="dr"><span class="dl">SUN</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Long run — last before taper</span><span class="sv">15 mi</span></div><div class="sd">Zone 2 the whole way. Last 2 miles pick to Z3 to hold fitness. Foam roll immediately after — 15 min.</div></div></div>
+      </div>
+      <div class="wnote">Do one full HYROX simulation Thursday. Know your weak stations before race day. HYROX Boston is 3.5 weeks away — taper begins now.</div>
+    </div>
+
+    <!-- W18 -->
+    <div class="wc">
+      <div class="wh"><span class="wn">WEEK 18</span><span class="wd">Sep 7–13</span><span class="wft c-hx">HYROX Taper</span></div>
+      <div class="wt"><span class="tc t-rn">🏃 <span>10 mi</span></span><span class="tc t-bk">🚴 <span>22 mi</span></span><span class="tc t-sw">🏊 <span>2,000 yd</span></span></div>
+      <div class="days">
+        <div class="dr"><span class="dl">MON</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">TUE</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Easy run + 6 strides</span><span class="sv">5 mi</span></div><div class="sd">4 mi easy Z2 + 6×20 sec strides. Feel fast and sharp, not tired.</div></div></div>
+        <div class="dr"><span class="dl">WED</span><div class="sb"><div class="sm c-sw"><span class="si">🏊</span><span class="sl">Easy swim — stay loose</span><span class="sv">2,000 yd</span></div><div class="sd">400 yd easy · 6×100 yd PULL BUOY easy (30 sec rest) · 4×100 yd at race pace (30 sec rest) · 400 yd easy cool-down</div></div></div>
+        <div class="dr"><span class="dl">THU</span><div class="sb"><div class="sm c-hx"><span class="si">🏋️</span><span class="sl">HYROX light walkthrough</span><span class="sv">30 min</span></div><div class="sd">2–3 stations light weight only. Ski erg 300m easy + row 300m easy + 20 wall balls. Don't fatigue.</div></div></div>
+        <div class="dr"><span class="dl">FRI</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">SAT</span><div class="sb"><div class="sm c-bk"><span class="si">🚴</span><span class="sl">Easy spin — just move</span><span class="sv">22 mi</span></div><div class="sd">~75 min. Zone 1 only. Flat. Keep blood moving, no stress on legs.</div></div></div>
+        <div class="dr"><span class="dl">SUN</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Easy run — last before race taper</span><span class="sv">5 mi</span></div><div class="sd">Zone 1–2. Easy and enjoyable. Feel the fitness in your legs. Travel to Boston this week.</div></div></div>
+      </div>
+      <div class="wnote">Volume drops 50% from peak. You'll feel restless — that's loaded legs ready to fire. HYROX is 3 weeks away.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════ PHASE 4 ══════════════ -->
+<div class="pc" id="p4">
+  <div class="ph" style="--pc:var(--p4)"><div><div class="pt">PHASE 4 — RACE BLOCK</div><div class="ps">HYROX → 17-day bridge → Marine Corps Marathon. Enjoy both. Protect Florida above all.</div></div><div class="pwb">WKS 19–24 · SEP 14–OCT 25</div></div>
+
+  <div class="rb" style="background:linear-gradient(135deg,rgba(232,121,249,.1),rgba(232,121,249,.03));border:1px solid var(--hyrox);">
+    <div class="rbi">🏋️</div><div><div class="rbt" style="color:var(--hyrox)">HYROX BOSTON — OCT 8–11</div><div class="rbm">Boston Convention Center · Go controlled · Don't redline the sled push · Enjoy every station</div></div>
+  </div>
+
+  <div class="wg">
+
+    <!-- W19 -->
+    <div class="wc">
+      <div class="wh"><span class="wn">WEEK 19</span><span class="wd">Sep 14–20</span><span class="wft c-hx">HYROX Taper</span></div>
+      <div class="wt"><span class="tc t-rn">🏃 <span>8 mi</span></span><span class="tc t-bk">🚴 <span>14 mi</span></span><span class="tc t-sw">🏊 <span>1,600 yd</span></span></div>
+      <div class="days">
+        <div class="dr"><span class="dl">MON</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">TUE</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Easy run + 4 strides</span><span class="sv">4 mi</span></div><div class="sd">3 mi easy Z2 + 4×20 sec strides. Keep neuromuscular system primed.</div></div></div>
+        <div class="dr"><span class="dl">WED</span><div class="sb"><div class="sm c-sw"><span class="si">🏊</span><span class="sl">Easy swim — maintain feel</span><span class="sv">1,600 yd</span></div><div class="sd">400 yd easy · 4×100 yd at race pace (30 sec rest) · 8×50 yd PULL BUOY easy · 200 yd cool-down</div></div></div>
+        <div class="dr"><span class="dl">THU</span><div class="sb"><div class="sm c-hx"><span class="si">🏋️</span><span class="sl">HYROX — light activation only</span><span class="sv">25 min</span></div><div class="sd">Ski erg 500m easy · row 500m easy · 20 wall balls · sled 2×10m light. No circuit. Just feel the movements.</div></div></div>
+        <div class="dr"><span class="dl">FRI</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">SAT</span><div class="sb"><div class="sm c-bk"><span class="si">🚴</span><span class="sl">Easy spin — keep blood moving</span><span class="sv">14 mi</span></div><div class="sd">~50 min. Zone 1 only. Flat. Legs should feel springy and ready to race.</div></div></div>
+        <div class="dr"><span class="dl">SUN</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Easy run</span><span class="sv">4 mi</span></div><div class="sd">Zone 1–2. Last quality run before race week. Feel the fitness in your legs.</div></div></div>
+      </div>
+      <div class="wnote">3 weeks to HYROX. Volume dropping fast. Don't fill extra time with extra workouts — rest IS training now.</div>
+    </div>
+
+    <!-- W20 -->
+    <div class="wc">
+      <div class="wh"><span class="wn">WEEK 20</span><span class="wd">Sep 21–27</span><span class="wft c-hx">HYROX Taper</span></div>
+      <div class="wt"><span class="tc t-rn">🏃 <span>5 mi</span></span><span class="tc t-bk">🚴 <span>0 mi</span></span><span class="tc t-sw">🏊 <span>1,200 yd</span></span></div>
+      <div class="days">
+        <div class="dr"><span class="dl">MON</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">TUE</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Easy run + strides</span><span class="sv">3 mi</span></div><div class="sd">2 mi easy + 4×20 sec strides. Feel fast, stay controlled.</div></div></div>
+        <div class="dr"><span class="dl">WED</span><div class="sb"><div class="sm c-sw"><span class="si">🏊</span><span class="sl">Easy swim — keep feel for water</span><span class="sv">1,200 yd</span></div><div class="sd">300 yd easy · 4×100 yd at race pace (30 sec rest) · 4×50 yd PULL BUOY easy · 100 yd cool-down. Short and sharp.</div></div></div>
+        <div class="dr"><span class="dl">THU</span><div class="sb"><div class="sm c-hx"><span class="si">🏋️</span><span class="sl">Light HYROX — feel movements only</span><span class="sv">20 min</span></div><div class="sd">Ski erg 300m · row 300m · 10 wall balls · sled walk 1×10m. That's it. Don't sweat.</div></div></div>
+        <div class="dr"><span class="dl">FRI</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">SAT</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Short easy run</span><span class="sv">2 mi</span></div><div class="sd">15 min easy jog. Just keep legs moving. Zero effort.</div></div></div>
+        <div class="dr"><span class="dl">SUN</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+      </div>
+      <div class="wnote">2 weeks to HYROX. Minimal volume. Sleep priority. Eat well. Visualize your HYROX race plan station by station.</div>
+    </div>
+
+    <!-- W21 RACE WEEK -->
+    <div class="wc rw">
+      <div class="wh"><span class="wn">WEEK 21</span><span class="wd">Sep 28–Oct 4</span><span class="wft c-hx">HYROX Race Week</span></div>
+      <div class="wt"><span class="tc t-rn">🏃 <span>3 mi</span></span><span class="tc t-bk">🚴 <span>0 mi</span></span><span class="tc t-sw">🏊 <span>800 yd</span></span></div>
+      <div class="days">
+        <div class="dr"><span class="dl">MON</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">TUE</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Shakeout + 4 fast strides</span><span class="sv">2 mi</span></div><div class="sd">1.5 mi easy + 4×20 sec strides. Feel sharp and ready to race.</div></div></div>
+        <div class="dr"><span class="dl">WED</span><div class="sb"><div class="sm c-sw"><span class="si">🏊</span><span class="sl">Easy swim — stay loose</span><span class="sv">800 yd</span></div><div class="sd">200 yd easy · 4×100 yd race-pace · 200 yd easy cool-down. Just touch the water.</div></div></div>
+        <div class="dr"><span class="dl">THU</span><div class="sb"><div class="sm c-hx"><span class="si">🏋️</span><span class="sl">2 stations — just activate</span><span class="sv">15 min</span></div><div class="sd">Ski erg 200m + 10 wall balls + 200m easy jog. Done. That's all you need.</div></div></div>
+        <div class="dr"><span class="dl">FRI</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest / travel to Boston</span></div></div></div>
+        <div class="dr"><span class="dl">SAT</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Walk expo + 1 mi easy shakeout</span><span class="sv">1 mi</span></div><div class="sd">10 min easy jog to stay loose. Walk the venue. Eat familiar food.</div></div></div>
+        <div class="dr"><span class="dl">SUN</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest / registration / sleep early</span></div></div></div>
+      </div>
+      <div class="wnote"><strong>Race week:</strong> Nothing new. Familiar food only. Sleep 8+ hrs. You've done the work — now just show up and enjoy it.</div>
+    </div>
+
+    <!-- W22 HYROX RACE -->
+    <div class="wc rw">
+      <div class="wh"><span class="wn">WEEK 22</span><span class="wd">Oct 5–11</span><span class="wft c-rc">🏋️ HYROX RACE</span></div>
+      <div class="wt"><span class="tc t-rn">🏃 <span>~5 mi race + shakeout</span></span><span class="tc t-bk">🚴 <span>0 mi</span></span><span class="tc t-sw">🏊 <span>0 yd</span></span></div>
+      <div class="days">
+        <div class="dr"><span class="dl">MON</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">TUE</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">15 min easy shakeout</span><span class="sv">1.5 mi</span></div><div class="sd">Easy jog + 4 light strides. Done.</div></div></div>
+        <div class="dr"><span class="dl">WED</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">THU</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">FRI</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest — gear prep, early sleep</span></div></div></div>
+        <div class="dr"><span class="dl">SAT</span><div class="sb"><div class="sm c-rc"><span class="si">🏋️</span><span class="sl">HYROX BOSTON — RACE DAY</span><span class="sv">~5 km run + 8 stations</span></div><div class="sd">Race strategy: Conservative on sled push stations 1–4. Ski erg 2:10–2:20/500m. Wall balls: steady, don't break the set. Smile at every station — you've earned this.</div></div></div>
+        <div class="dr"><span class="dl">SUN</span><div class="sb"><div class="sm c-rs"><span class="si">🎉</span><span class="sl">Celebrate. Easy walk only. Eat everything.</span></div></div></div>
+      </div>
+      <div class="wnote"><strong>MCM is 17 days away.</strong> After HYROX, rest Sunday. Monday walk only. Your legs need the full 17 days to be ready for 26.2 miles.</div>
+    </div>
+
+    <!-- W23 BRIDGE -->
+    <div class="wc">
+      <div class="wh"><span class="wn">WEEK 23</span><span class="wd">Oct 12–18</span><span class="wft c-rn">MCM Bridge</span></div>
+      <div class="wt"><span class="tc t-rn">🏃 <span>6 mi</span></span><span class="tc t-bk">🚴 <span>0 mi</span></span><span class="tc t-sw">🏊 <span>1,200 yd</span></span></div>
+      <div class="days">
+        <div class="dr"><span class="dl">MON</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest — HYROX recovery day 2</span></div></div></div>
+        <div class="dr"><span class="dl">TUE</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Easy jog — honest leg check</span><span class="sv">2 mi</span></div><div class="sd">If legs feel heavy, cut to 1 mi or walk. Don't force it. MCM needs rested legs.</div></div></div>
+        <div class="dr"><span class="dl">WED</span><div class="sb"><div class="sm c-sw"><span class="si">🏊</span><span class="sl">Easy swim — loosen up</span><span class="sv">1,200 yd</span></div><div class="sd">400 yd easy · 4×100 yd PULL BUOY easy (30 sec rest) · 4×50 yd easy kick · 200 yd cool-down. Stay loose, no effort.</div></div></div>
+        <div class="dr"><span class="dl">THU</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Easy run + 4 strides</span><span class="sv">3 mi</span></div><div class="sd">2.5 mi easy + 4×20 sec strides. Keep legs sharp for MCM.</div></div></div>
+        <div class="dr"><span class="dl">FRI</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">SAT</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Easy run</span><span class="sv">1 mi</span></div><div class="sd">Very easy 10-min jog. Just stay loose. MCM is 7 days away.</div></div></div>
+        <div class="dr"><span class="dl">SUN</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+      </div>
+      <div class="wnote"><strong>Critical 17-day bridge.</strong> Only run if legs feel genuinely good. Florida is 56 days away — MCM is the epic pit stop on the way there.</div>
+    </div>
+
+    <!-- W24 MCM -->
+    <div class="wc rw">
+      <div class="wh"><span class="wn">WEEK 24</span><span class="wd">Oct 19–25</span><span class="wft c-rc">🏃 MCM RACE</span></div>
+      <div class="wt"><span class="tc t-rn">🏃 <span>3 mi shakeout + 26.2 mi RACE</span></span><span class="tc t-bk">🚴 <span>0 mi</span></span><span class="tc t-sw">🏊 <span>0 yd</span></span></div>
+      <div class="days">
+        <div class="dr"><span class="dl">MON</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">TUE</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Shakeout + 4 strides</span><span class="sv">2 mi</span></div><div class="sd">Easy 20 min + 4×20 sec strides. Legs should feel loaded and ready.</div></div></div>
+        <div class="dr"><span class="dl">WED</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">THU</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Very easy shakeout</span><span class="sv">1 mi</span></div><div class="sd">10–12 min easy jog only. Stay off your feet the rest of the day.</div></div></div>
+        <div class="dr"><span class="dl">FRI</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Travel to DC / rest</span></div></div></div>
+        <div class="dr"><span class="dl">SAT</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Expo / gear check / early sleep</span></div></div></div>
+        <div class="dr"><span class="dl">SUN</span><div class="sb"><div class="sm c-rc"><span class="si">🎖️</span><span class="sl">MARINE CORPS MARATHON 🎖️</span><span class="sv">26.2 mi</span></div><div class="sd">Race plan: Start 30–45 sec/mile SLOWER than you think you need. Walk all aid stations. Gels at miles 6, 12, 18, 22. Florida is 49 days away — this is NOT a PR attempt. Run for the finish line and the experience.</div></div></div>
+      </div>
+      <div class="wnote"><strong>MCM race plan:</strong> The People's Marathon. Soak in every mile. Start slow, finish strong, walk every aid station. Florida needs your legs in 7 weeks.</div>
+    </div>
+
+  </div>
+
+  <div class="rb" style="background:linear-gradient(135deg,rgba(248,113,113,.1),transparent);border:1px solid var(--run);">
+    <div class="rbi">🎖️</div><div><div class="rbt" style="color:var(--run)">MARINE CORPS MARATHON — OCT 25</div><div class="rbm">Arlington, VA · 26.2 miles · The People's Marathon · Run for the experience · Florida is 49 days away</div></div>
+  </div>
+</div>
+
+<!-- ══════════════ PHASE 5 ══════════════ -->
+<div class="pc" id="p5">
+  <div class="ph" style="--pc:var(--p5)"><div><div class="pt">PHASE 5 — 70.3 FLORIDA PREP</div><div class="ps">MCM recovery → sharpen → taper → sub-7:00 in Haines City, December 13.</div></div><div class="pwb">WKS 25–30 · OCT 26–DEC 13</div></div>
+  <div class="wg">
+
+    <!-- W25-26 -->
+    <div class="wc">
+      <div class="wh"><span class="wn">WK 25–26</span><span class="wd">Oct 26–Nov 1</span><span class="wft c-rs">MCM Recovery</span></div>
+      <div class="wt"><span class="tc t-rn">🏃 <span>0 mi — NO RUNNING</span></span><span class="tc t-bk">🚴 <span>10 mi</span></span><span class="tc t-sw">🏊 <span>1,400 yd</span></span></div>
+      <div class="days">
+        <div class="dr"><span class="dl">MON</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Full rest — marathon day-after</span></div></div></div>
+        <div class="dr"><span class="dl">TUE</span><div class="sb"><div class="sm c-rs"><span class="si">🚶</span><span class="sl">Easy walk only — 20 min</span></div><div class="sd">Quads will be wrecked. Gentle movement only. Ice if needed.</div></div></div>
+        <div class="dr"><span class="dl">WED</span><div class="sb"><div class="sm c-sw"><span class="si">🏊</span><span class="sl">Gentle pool swim — no flip turns, no kick</span><span class="sv">1,000 yd</span></div><div class="sd">400 yd easy · 4×100 yd PULL BUOY only (no kicking — resting legs) · 200 yd easy. Pure recovery swim, zero effort.</div></div></div>
+        <div class="dr"><span class="dl">THU</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">FRI</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">SAT</span><div class="sb"><div class="sm c-bk"><span class="si">🚴</span><span class="sl">Very easy spin — flat only</span><span class="sv">10 mi</span></div><div class="sd">~35 min. Zone 1 only. No hills. Legs will feel stiff — spin through it gently.</div></div></div>
+        <div class="dr"><span class="dl">SUN</span><div class="sb"><div class="sm c-sw"><span class="si">🏊</span><span class="sl">Easy pool swim</span><span class="sv">400 yd</span></div><div class="sd">Easy 400 yd. Just water time. Mobility and stretch after.</div></div></div>
+      </div>
+      <div class="wnote"><strong>Zero running this week — non-negotiable.</strong> Marathon legs need 2–3 weeks to heal internally. Swimming and easy cycling protect Florida.</div>
+    </div>
+
+    <!-- W27 -->
+    <div class="wc">
+      <div class="wh"><span class="wn">WEEK 27</span><span class="wd">Nov 2–8</span><span class="wft c-br">70.3 Rebuild</span></div>
+      <div class="wt"><span class="tc t-rn">🏃 <span>8 mi</span></span><span class="tc t-bk">🚴 <span>34 mi</span></span><span class="tc t-sw">🏊 <span>3,400 yd</span></span></div>
+      <div class="days">
+        <div class="dr"><span class="dl">MON</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">TUE</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">First post-MCM run — very easy</span><span class="sv">2 mi</span></div><div class="sd">Slow jog, honest assessment. If legs still ache, cut to 1 mi or skip — you have time.</div></div></div>
+        <div class="dr"><span class="dl">WED</span><div class="sb"><div class="sm c-sw"><span class="si">🏊</span><span class="sl">Rebuild swim — race pace sets</span><span class="sv">3,400 yd</span></div><div class="sd">600 yd warm-up · 4×400 yd at race pace (2:25–2:30/100 yd, 60 sec rest) · 6×100 yd DESCEND (30 sec rest) · 8×50 yd SIGHTING (15 sec rest) · 200 yd cool-down</div></div></div>
+        <div class="dr"><span class="dl">THU</span><div class="sb"><div class="sm c-bk"><span class="si">🚴</span><span class="sl">Bike rebuild — moderate Z2–3</span><span class="sv">22 mi</span></div><div class="sd">~75 min. Mix of Z2 and short Z3 efforts. Get back on the bike and feel the legs spin freely.</div></div></div>
+        <div class="dr"><span class="dl">FRI</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">SAT</span><div class="sb"><div class="sm c-br"><span class="si">🔥</span><span class="sl">Brick: Ride + easy run</span><span class="sv">30 mi + 3 mi</span></div><div class="sd">Ride 30 mi Zone 2 (~1:45) → transition → run 3 mi EASY. Florida preview — feel how far you've come.</div></div></div>
+        <div class="dr"><span class="dl">SUN</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Easy run</span><span class="sv">3 mi</span></div><div class="sd">Easy Z2. If legs feel good, add 4 strides at end. Honest body check.</div></div></div>
+      </div>
+      <div class="wnote">First run of Phase 5 — be completely honest about how your legs feel. 3 weeks of quality training before Florida taper. Quality over quantity now.</div>
+    </div>
+
+    <!-- W28 KEY WEEK -->
+    <div class="wc">
+      <div class="wh"><span class="wn">WEEK 28</span><span class="wd">Nov 9–15</span><span class="wft c-br">⭐ Race Sharpening</span></div>
+      <div class="wt"><span class="tc t-rn">🏃 <span>14 mi</span></span><span class="tc t-bk">🚴 <span>56 mi</span></span><span class="tc t-sw">🏊 <span>4,400 yd</span></span></div>
+      <div class="days">
+        <div class="dr"><span class="dl">MON</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">TUE</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Run at 70.3 goal pace</span><span class="sv">5 mi</span></div><div class="sd">1 mi warm-up · 3 mi at goal 70.3 run pace (10:42/mile) · 1 mi cool-down. Practice the exact pace you'll hold off the bike in Florida.</div></div></div>
+        <div class="dr"><span class="dl">WED</span><div class="sb"><div class="sm c-sw"><span class="si">🏊</span><span class="sl">Peak swim — open water sim</span><span class="sv">4,400 yd</span></div><div class="sd">800 yd warm-up · 1×2000 yd NEGATIVE SPLIT at race pace · 6×100 yd TEMPO (20 sec rest) · 8×50 yd SIGHTING + BILATERAL · 200 yd cool-down. Wear wetsuit — Florida is wetsuit-legal in December.</div></div></div>
+        <div class="dr"><span class="dl">THU</span><div class="sb"><div class="sm c-bk"><span class="si">🚴</span><span class="sl">Race-pace bike intervals</span><span class="sv">34 mi</span></div><div class="sd">10 mi warm-up · 2×20 min at race effort (19–20 mph target) with 5 min easy between · 10 mi cool-down. Simulate Florida bike effort.</div></div></div>
+        <div class="dr"><span class="dl">FRI</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">SAT</span><div class="sb"><div class="sm c-br"><span class="si">🔥</span><span class="sl">⭐ RACE-SIM BRICK — Most important session</span><span class="sv">42 mi + 5 mi</span></div><div class="sd">Ride 42 mi at Florida race effort (Z3, ~19 mph). Full race nutrition every 45 min. Immediate transition → run 5 mi at 10:30–11:00/mile. This is your proof of concept for sub-7.</div></div></div>
+        <div class="dr"><span class="dl">SUN</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Easy recovery run</span><span class="sv">4 mi</span></div><div class="sd">Zone 2 easy. Your last hard Sunday of the entire season. Check how legs feel after yesterday's brick.</div></div></div>
+      </div>
+      <div class="wnote"><strong>⭐ Saturday's race-sim brick is your most important session all season.</strong> Hold 19 mph on the bike and 10:45/mile off it → sub-7 is yours in Florida.</div>
+    </div>
+
+    <!-- W29 TAPER -->
+    <div class="wc">
+      <div class="wh"><span class="wn">WEEK 29</span><span class="wd">Nov 16–22</span><span class="wft c-sw">70.3 Taper</span></div>
+      <div class="wt"><span class="tc t-rn">🏃 <span>8 mi</span></span><span class="tc t-bk">🚴 <span>32 mi</span></span><span class="tc t-sw">🏊 <span>3,000 yd</span></span></div>
+      <div class="days">
+        <div class="dr"><span class="dl">MON</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">TUE</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Easy run + 4 race-pace strides</span><span class="sv">4 mi</span></div><div class="sd">3 mi easy + 4×30 sec at 70.3 run goal pace (10:42/mi). Sharp and controlled.</div></div></div>
+        <div class="dr"><span class="dl">WED</span><div class="sb"><div class="sm c-sw"><span class="si">🏊</span><span class="sl">Swim — stay sharp</span><span class="sv">3,000 yd</span></div><div class="sd">600 yd warm-up · 6×200 yd at race pace (30 sec rest) · 6×50 yd SIGHTING (15 sec rest) · 4×100 yd PULL BUOY easy · 200 yd cool-down</div></div></div>
+        <div class="dr"><span class="dl">THU</span><div class="sb"><div class="sm c-bk"><span class="si">🚴</span><span class="sl">Bike — 2×10 min race effort</span><span class="sv">22 mi</span></div><div class="sd">5 mi warm-up · 2×10 min at race pace (19–20 mph) · 5 mi cool-down. Short and sharp — keep race legs primed.</div></div></div>
+        <div class="dr"><span class="dl">FRI</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">SAT</span><div class="sb"><div class="sm c-br"><span class="si">🔥</span><span class="sl">Short brick — stay sharp</span><span class="sv">16 mi + 2 mi</span></div><div class="sd">Ride 16 mi easy + 2×5 min at race effort. Transition → run 2 mi easy. Touch all 3 disciplines, don't fatigue.</div></div></div>
+        <div class="dr"><span class="dl">SUN</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Easy run</span><span class="sv">2 mi</span></div><div class="sd">Zone 1–2. 15 min easy. Foam roll after. You're almost there.</div></div></div>
+      </div>
+      <div class="wnote">Volume drops 40% from peak week. You're not building fitness — you're arriving fresh, sharp, and confident. Trust what you built.</div>
+    </div>
+
+    <!-- W30 RACE WEEK -->
+    <div class="wc rw">
+      <div class="wh"><span class="wn">WEEK 30</span><span class="wd">Nov 23–Dec 13</span><span class="wft c-rc">🎯 FLORIDA RACE</span></div>
+      <div class="wt"><span class="tc t-rn">🏃 <span>2 mi + 13.1 mi RACE</span></span><span class="tc t-bk">🚴 <span>8 mi + 56 mi RACE</span></span><span class="tc t-sw">🏊 <span>800 yd + RACE</span></span></div>
+      <div class="days">
+        <div class="dr"><span class="dl">MON</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Rest</span></div></div></div>
+        <div class="dr"><span class="dl">TUE</span><div class="sb"><div class="sm c-rn"><span class="si">🏃</span><span class="sl">Easy shakeout + 3 strides</span><span class="sv">1.5 mi</span></div><div class="sd">10 min easy + 3×20 sec race-pace strides. Feel sharp, not tired.</div></div></div>
+        <div class="dr"><span class="dl">WED</span><div class="sb"><div class="sm c-sw"><span class="si">🏊</span><span class="sl">Easy swim — feel the water</span><span class="sv">800 yd</span></div><div class="sd">400 yd easy · 4×100 yd at race pace · 0 yd. Short and confidence-building only.</div></div></div>
+        <div class="dr"><span class="dl">THU</span><div class="sb"><div class="sm c-bk"><span class="si">🚴</span><span class="sl">Easy spin — 30 min</span><span class="sv">8 mi</span></div><div class="sd">Zone 1 only. Keep blood in the legs. Zero effort.</div></div></div>
+        <div class="dr"><span class="dl">FRI</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Travel to Haines City, FL</span></div></div></div>
+        <div class="dr"><span class="dl">SAT</span><div class="sb"><div class="sm c-rs"><span class="si">😴</span><span class="sl">Bike check-in + 10 min venue swim</span><span class="sv">0.5 mi jog</span></div><div class="sd">Check in bike. Swim 5–10 min in Lake Eva to feel the water. Easy 0.5 mi jog to shake out. Sleep before 9pm.</div></div></div>
+        <div class="dr"><span class="dl">SUN</span><div class="sb"><div class="sm c-rc"><span class="si">🎯</span><span class="sl">IRONMAN 70.3 FLORIDA — SUB 7:00 🎯</span><span class="sv">1.2mi + 56mi + 13.1mi</span></div><div class="sd">Race morning: eat 2.5 hrs before start · 10 min warm-up swim · Swim: start conservative, find feet to draft · Bike: first 10 mi easy let HR settle, build to race pace · Run: first mile always slow · Gels every 45 min on bike, every 30 min on run · TRUST THE 30 WEEKS.</div></div></div>
+      </div>
+      <div class="wnote"><strong>You started this 11 days after Peru.</strong> 30 weeks of consistent work. Every easy day, every recovery week, every brick session built to this moment. Go sub-7.</div>
+    </div>
+
+  </div>
+
+  <div class="rb" style="background:linear-gradient(135deg,rgba(45,212,191,.1),transparent);border:1px solid var(--swim);">
+    <div class="rbi">🎯</div><div><div class="rbt" style="color:var(--swim)">IRONMAN 70.3 FLORIDA — DEC 13, 2026</div><div class="rbm">Haines City, FL · Lake Eva Park · Flat course · Swim 1.2mi · Bike 56mi · Run 13.1mi · TARGET: SUB 7:00:00</div></div>
+  </div>
+
+</div>
+
+</div>
+<script>
+function show(id,btn){
+  document.querySelectorAll('.pc').forEach(e=>e.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(e=>e.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
